@@ -37,7 +37,7 @@ export default function Products() {
       <SectionHeading
         eyebrow="Our Products"
         title="Custom packaging for every industry"
-        intro="Folding cartons, display boxes, retail packs and corrugated shippers for food, pharma, personal care and more."
+        intro="Explore folding cartons, display boxes and retail packaging featured in our company profile."
       />
 
       {/* Filter tabs: horizontally scrollable on small screens */}
@@ -79,12 +79,12 @@ export default function Products() {
                   aria-label={`View ${p.title}`}
                 >
                   <div className="relative overflow-hidden">
-                    <SmartImage image={p.image} className="aspect-[4/3]" imgClassName="transition-transform duration-700 group-hover:scale-110" />
+                    <SmartImage image={p.image} fit="contain" className="aspect-[4/3] bg-white" imgClassName="p-5 transition-transform duration-700 group-hover:scale-105" />
                     <div className="absolute inset-0 flex items-center justify-center bg-brand-700/0 transition-colors duration-300 group-hover:bg-brand-700/30">
                       <ZoomIn className="h-10 w-10 scale-75 text-white opacity-0 transition-all duration-300 group-hover:scale-100 group-hover:opacity-100" aria-hidden="true" />
                     </div>
                   </div>
-                  <div className="flex items-center justify-between gap-3 p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-brand-50 p-5">
                     <div>
                       <h3 className="text-lg font-bold">{p.title}</h3>
                       <p className="text-sm text-ink-muted">{p.type}</p>
@@ -97,8 +97,6 @@ export default function Products() {
           ))}
         </AnimatePresence>
       </motion.ul>
-
-      <p className="mt-8 text-center text-xs text-ink-muted">Images shown are illustrative. Portfolio photos coming soon.</p>
 
       {/* Lightbox */}
       <AnimatePresence>
@@ -121,7 +119,7 @@ export default function Products() {
               className="relative w-full max-w-4xl overflow-hidden rounded-2xl bg-white"
               onClick={(e) => e.stopPropagation()}
             >
-              <SmartImage image={{ ...current.image, src: current.image.src.replace(/w=\d+/, "w=1600") }} className="aspect-[4/3] max-h-[75vh] w-full" sizes="90vw" priority />
+              <SmartImage image={current.image} fit="contain" className="aspect-[4/3] max-h-[70vh] w-full bg-white" imgClassName="p-6 sm:p-10" priority />
               <div className="flex items-center justify-between gap-4 p-5">
                 <div>
                   <h3 className="text-xl font-bold">{current.title}</h3>

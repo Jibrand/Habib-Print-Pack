@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Eye, Target, Check, Quote, UserRound } from "lucide-react";
+import { Eye, Target, Check, Quote } from "lucide-react";
 import Section from "./ui/Section";
 import Card from "./ui/Card";
 import SmartImage from "./ui/SmartImage";
@@ -21,9 +21,9 @@ export default function About() {
       <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         {/* Image collage */}
         <motion.div {...reveal} className="relative order-2 lg:order-1">
-          <SmartImage image={images.about.facility} className="aspect-[4/5] rounded-3xl shadow-lift sm:aspect-[4/3] lg:aspect-[4/5]" sizes="(min-width:1024px) 40vw, 100vw" />
-          <div className="absolute -bottom-6 -right-2 w-1/2 overflow-hidden rounded-2xl border-4 border-white shadow-lift sm:-right-6">
-            <SmartImage image={images.about.warehouse} className="aspect-square" sizes="25vw" />
+          <SmartImage image={images.about.workshop} className="aspect-[4/3] rounded-3xl shadow-lift" />
+          <div className="absolute -bottom-5 -right-2 w-1/2 overflow-hidden rounded-2xl border-4 border-white bg-white shadow-lift sm:-right-6">
+            <SmartImage image={images.about.partnership} fit="contain" className="aspect-[5/3]" />
           </div>
           <div className="glass absolute -left-2 top-6 rounded-2xl px-5 py-4 shadow-lift sm:-left-6">
             <p className="font-display text-3xl font-extrabold text-brand-700">{site.established}</p>
@@ -47,10 +47,10 @@ export default function About() {
       <div className="mt-20 grid gap-6 lg:grid-cols-2">
         <motion.div {...reveal}>
           <Card className="relative h-full overflow-hidden bg-brand-gradient p-8 text-white sm:p-10">
-            <div aria-hidden="true" className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/10" />
             <Eye className="h-10 w-10 text-white/90" aria-hidden="true" />
             <h3 className="mt-5 text-fluid-h3 font-bold text-white">Our Vision</h3>
             <p className="mt-3 text-lg leading-relaxed text-white/90">{about.vision}</p>
+            <SmartImage image={images.about.vision} className="mt-6 aspect-[5/2] rounded-xl bg-white" imgClassName="object-[center_48%]" />
           </Card>
         </motion.div>
         <motion.div {...reveal} transition={{ duration: 0.5, delay: 0.1 }}>
@@ -75,10 +75,7 @@ export default function About() {
       <motion.figure {...reveal} className="relative mt-12 overflow-hidden rounded-3xl border border-brand-100 bg-brand-50 p-8 sm:p-12">
         <Quote className="absolute right-6 top-6 h-20 w-20 text-brand-200" aria-hidden="true" />
         <div className="relative flex flex-col gap-8 md:flex-row md:items-center">
-          {/* TODO: replace placeholder avatar with chairman's real photo */}
-          <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-white shadow-soft ring-4 ring-brand-200" role="img" aria-label="Chairman photo placeholder">
-            <UserRound className="h-12 w-12 text-brand-500" aria-hidden="true" />
-          </div>
+          <SmartImage image={images.about.chairmanMessage} className="aspect-[5/3] w-full shrink-0 rounded-xl shadow-soft md:w-56" />
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand-600">Chairman&apos;s Message</p>
             <blockquote className="mt-3 text-base leading-relaxed text-ink sm:text-lg">“{about.chairman.message}”</blockquote>

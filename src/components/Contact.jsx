@@ -4,9 +4,11 @@ import toast from "react-hot-toast";
 import { CheckCircle2, Loader2, Mail, MapPin, Phone, Send, Upload, MessageCircle, X } from "lucide-react";
 import Section from "./ui/Section";
 import Button from "./ui/Button";
+import SmartImage from "./ui/SmartImage";
 import SectionHeading from "./SectionHeading";
 import { site } from "../data/site";
 import { contacts } from "../data/contacts";
+import { images } from "../data/images";
 import { submitQuote } from "../services/quoteService";
 
 const productTypes = [
@@ -165,16 +167,19 @@ export default function Contact() {
 
         {/* Contact details */}
         <div className="space-y-5 lg:col-span-2">
-          <div className="rounded-3xl bg-brand-gradient p-7 text-white shadow-glow">
-            <h3 className="text-xl font-bold text-white">Get in touch</h3>
-            <ul className="mt-5 space-y-4 text-sm">
-              <li><a href={`tel:${site.contact.phoneIntl}`} className="flex items-center gap-3 hover:underline"><Phone className="h-5 w-5 shrink-0" aria-hidden="true" />{site.contact.phoneDisplay}</a></li>
-              <li><a href={`mailto:${site.contact.email}`} className="flex items-center gap-3 break-all hover:underline"><Mail className="h-5 w-5 shrink-0" aria-hidden="true" />{site.contact.email}</a></li>
-              <li className="flex items-center gap-3"><MapPin className="h-5 w-5 shrink-0" aria-hidden="true" />{site.contact.address}</li>
-            </ul>
-            <a href={site.contact.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-brand-700 transition hover:-translate-y-0.5">
-              <MessageCircle className="h-4 w-4" aria-hidden="true" /> Chat on WhatsApp
-            </a>
+          <div className="overflow-hidden rounded-3xl bg-brand-gradient text-white shadow-glow">
+            <SmartImage image={images.contact} className="aspect-[5/2] bg-ink-dark" imgClassName="object-right" />
+            <div className="p-7">
+              <h3 className="text-xl font-bold text-white">Get in touch</h3>
+              <ul className="mt-5 space-y-4 text-sm">
+                <li><a href={`tel:${site.contact.phoneIntl}`} className="flex items-center gap-3 hover:underline"><Phone className="h-5 w-5 shrink-0" aria-hidden="true" />{site.contact.phoneDisplay}</a></li>
+                <li><a href={`mailto:${site.contact.email}`} className="flex items-center gap-3 break-all hover:underline"><Mail className="h-5 w-5 shrink-0" aria-hidden="true" />{site.contact.email}</a></li>
+                <li className="flex items-center gap-3"><MapPin className="h-5 w-5 shrink-0" aria-hidden="true" />{site.contact.address}</li>
+              </ul>
+              <a href={site.contact.whatsapp} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-brand-700 transition hover:-translate-y-0.5">
+                <MessageCircle className="h-4 w-4" aria-hidden="true" /> Chat on WhatsApp
+              </a>
+            </div>
           </div>
 
           <ul className="space-y-3">

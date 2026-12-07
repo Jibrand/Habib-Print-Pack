@@ -1,14 +1,13 @@
-import { lazy, Suspense } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown, ShieldCheck, Eye } from "lucide-react";
 import Container from "./ui/Container";
 import Button from "./ui/Button";
 import Badge from "./ui/Badge";
+import SmartImage from "./ui/SmartImage";
 import WaveDivider from "./ui/WaveDivider";
 import { hero } from "../data/content";
+import { images } from "../data/images";
 import { site } from "../data/site";
-
-const Hero3D = lazy(() => import("./Hero3D"));
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -58,10 +57,8 @@ export default function Hero() {
           </motion.ul>
         </div>
 
-        <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8, delay: 0.2 }}>
-          <Suspense fallback={<div className="mx-auto aspect-square w-full max-w-[22rem] rounded-full bg-brand-200/40 blur-2xl" />}>
-            <Hero3D />
-          </Suspense>
+        <motion.div initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, delay: 0.15 }} className="rounded-[2rem] border border-white/80 bg-white/50 p-2 shadow-lift">
+          <SmartImage image={images.hero} className="aspect-[3/2] rounded-[1.5rem]" priority />
         </motion.div>
       </Container>
 

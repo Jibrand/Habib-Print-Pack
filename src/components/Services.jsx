@@ -2,8 +2,10 @@ import { motion } from "framer-motion";
 import Section from "./ui/Section";
 import TiltCard from "./ui/TiltCard";
 import Icon from "./ui/Icon";
+import SmartImage from "./ui/SmartImage";
 import SectionHeading from "./SectionHeading";
 import { services } from "../data/services";
+import { images } from "../data/images";
 
 export default function Services() {
   return (
@@ -14,7 +16,9 @@ export default function Services() {
         intro="From offset printing and die-cutting to lamination, foiling and box gluing, every step of your packaging is produced in-house."
       />
 
-      <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <SmartImage image={images.services} className="mx-auto mt-10 aspect-[2/1] w-full max-w-4xl rounded-3xl border border-white shadow-lift" />
+
+      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((s, i) => (
           <motion.div
             key={s.id}

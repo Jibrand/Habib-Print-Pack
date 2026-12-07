@@ -44,8 +44,8 @@ export default function Sustainability() {
         >
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-brand-100 bg-brand-100 shadow-lift">
             <SmartImage
-              image={images.misc.sustainability}
-              className="h-full w-full object-cover"
+              image={images.machines.bobstCutter}
+              className="h-full w-full"
             />
           </div>
 

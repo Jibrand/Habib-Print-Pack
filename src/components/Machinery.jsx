@@ -75,7 +75,6 @@ export default function Machinery() {
         </motion.ul>
       </AnimatePresence>
 
-      <p className="mt-8 text-center text-xs text-ink-muted">Machine photos are representative. Facility photos coming soon.</p>
       <WaveDivider fill="#FFFFFF" />
     </Section>
   );

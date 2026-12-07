@@ -1,112 +1,69 @@
-/**
- * CENTRAL IMAGE REGISTRY
- * ----------------------------------------------------------------------------
- * Every image used on the site is defined here, and ONLY here.
- * All photos below are temporary Unsplash stock images (each URL verified to
- * load). They do NOT show the client's real work or real machines.
- *
- * To swap in a real photo, drop the file into /src/assets/images/<group>/
- * and replace the `src` with an import, e.g.:
- *   import heroMain from "../assets/images/hero/hero-main.jpg";
- *   hero: { main: { src: heroMain, alt: "..." } }
- *
- * TODO: replace with client's real images (applies to every `unsplash()` entry)
- */
-import logoPng from "../assets/images/logo/hppl-logo.png";
-
-/** Build a sized Unsplash URL. */
-const unsplash = (id, w = 1200, q = 75) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=${q}`;
-
-/** Build a responsive srcSet for an Unsplash photo. */
-export const unsplashSrcSet = (src, widths = [480, 800, 1200, 1600]) => {
-  if (typeof src !== "string" || !src.includes("images.unsplash.com")) return undefined;
-  return widths.map((w) => `${src.replace(/w=\d+/, `w=${w}`)} ${w}w`).join(", ");
-};
+import logo from "../assets/images/logo/hppl-logo.png";
+import heroPress from "../assets/images/hero/offset-press-floor.jpg";
+import workshop from "../assets/images/about/creative-planning-workshop.jpg";
+import handshake from "../assets/images/about/partnership-handshake-illustration.jpg";
+import colourVision from "../assets/images/about/printing-colour-vision.jpg";
+import chairmanMessage from "../assets/images/about/chairmans-message-writing.jpg";
+import serviceEquipment from "../assets/images/services/bobst-production-equipment.jpg";
+import prepressTeam from "../assets/images/team/prepress-design-team.jpg";
+import contactArtwork from "../assets/images/contact/phone-and-email-illustration.jpg";
+import fiveColourPress from "../assets/images/machines/heidelberg-five-colour-offset-press.jpg";
+import gtoPress from "../assets/images/machines/heidelberg-gto-52-offset-press.jpg";
+import twoColourPress from "../assets/images/machines/heidelberg-two-colour-offset-press.jpg";
+import bobstCutter from "../assets/images/machines/bobst-102-die-cutter.jpg";
+import cylinderCutter from "../assets/images/machines/heidelberg-cylinder-die-cutter.jpg";
+import handFeedCutter from "../assets/images/machines/hand-feed-die-cutter.jpg";
+import pastingLine from "../assets/images/machines/carton-pasting-line.jpg";
+import pastingFeed from "../assets/images/machines/carton-pasting-feed.jpg";
+import pastingConveyor from "../assets/images/machines/carton-pasting-conveyor.jpg";
+import polarCutter from "../assets/images/machines/polar-paper-cutter.jpg";
+import laminationMachine from "../assets/images/machines/glossy-lamination-machine.jpg";
+import confectionery from "../assets/images/products/confectionery-folding-cartons.jpg";
+import display from "../assets/images/products/counter-display-carton.jpg";
+import biscuits from "../assets/images/products/biscuit-retail-cartons.jpg";
+import cookies from "../assets/images/products/cookie-retail-cartons.jpg";
+import supplements from "../assets/images/products/vitamin-c-supplement-cartons.jpg";
+import babyCare from "../assets/images/products/baby-care-retail-carton.jpg";
+import personalCare from "../assets/images/products/personal-care-cartons.jpg";
+import stationery from "../assets/images/products/stationery-retail-cartons.jpg";
+import ledBulbs from "../assets/images/products/led-bulb-retail-cartons.jpg";
+import spices from "../assets/images/products/spice-blend-cartons.jpg";
 
 export const images = {
-  logo: {
-    // Real client logo (supplied by the client)
-    main: { src: logoPng, alt: "HPPL Group of Companies logo" },
-  },
-
-  hero: {
-    // TODO: replace with client's real image
-    main: { src: unsplash("1595246140625-573b715d11dc", 1200), alt: "Plain kraft packaging boxes on a beige background" },
-    // TODO: replace with client's real image
-    box: { src: unsplash("1607166452427-7e4477079cb9", 800), alt: "Kraft cardboard box with lid" },
-  },
-
+  logo: { main: { src: logo, alt: "HPPL Group of Companies logo" } },
+  hero: { src: heroPress, alt: "Multi-unit offset press on the production floor" },
   about: {
-    // TODO: replace with client's real image
-    facility: { src: unsplash("1589792923962-537704632910", 1200), alt: "Packaging production floor with stacked cartons" },
-    // TODO: replace with client's real image
-    warehouse: { src: unsplash("1616401784845-180882ba9ba8", 1000), alt: "Warehouse racks stocked with packed boxes" },
-    // Chairman photo: placeholder avatar is rendered in the component until a real photo is provided
-    chairman: null,
+    workshop: { src: workshop, alt: "People reviewing design materials around a worktable" },
+    partnership: { src: handshake, alt: "" },
+    vision: { src: colourVision, alt: "" },
+    chairmanMessage: { src: chairmanMessage, alt: "" },
   },
-
+  services: { src: serviceEquipment, alt: "Bobst production equipment on a factory floor" },
+  team: { src: prepressTeam, alt: "Prepress designers preparing layouts at their workstations" },
+  contact: { src: contactArtwork, alt: "" },
   products: {
-    // TODO: replace with client's real image
-    confectionery: { src: unsplash("1582058091505-f87a2e55a40f", 900), alt: "Colourful gummy confectionery" },
-    // TODO: replace with client's real image
-    biscuits: { src: unsplash("1558961363-fa8fdf82db35", 900), alt: "Freshly baked biscuits in paper wrapping" },
-    // TODO: replace with client's real image
-    cookies: { src: unsplash("1499636136210-6f4ee915583e", 900), alt: "Chocolate chip cookies" },
-    // TODO: replace with client's real image
-    pharma: { src: unsplash("1584308666744-24d5c474f2ae", 900), alt: "Pharmaceutical tablets in blister packs" },
-    // TODO: replace with client's real image
-    cosmetics: { src: unsplash("1596462502278-27bfdc403348", 900), alt: "Cosmetic products and makeup brushes" },
-    // TODO: replace with client's real image
-    skincare: { src: unsplash("1608571423902-eed4a5ad8108", 900), alt: "Amber skincare bottle on a pedestal" },
-    // TODO: replace with client's real image
-    stationery: { src: unsplash("1513542789411-b6a5d4f31634", 900), alt: "Row of coloured pencils" },
-    // TODO: replace with client's real image
-    stationery2: { src: unsplash("1452860606245-08befc0ff44b", 900), alt: "Stationery supplies on a blue desk" },
-    // TODO: replace with client's real image
-    electrical: { src: unsplash("1532007271951-c487760934ae", 900), alt: "LED light bulb on a dark background" },
-    // TODO: replace with client's real image
-    spices: { src: unsplash("1596040033229-a9821ebd058d", 900), alt: "Assorted spices and herbs" },
-    // TODO: replace with client's real image
-    spices2: { src: unsplash("1532336414038-cf19250c5757", 900), alt: "Bowls of spices at a market" },
-    // TODO: replace with client's real image
-    displayBox: { src: unsplash("1549465220-1a8b9238cd48", 900), alt: "Pink gift box tied with a gold ribbon" },
-    // TODO: replace with client's real image
-    kraftBox: { src: unsplash("1607166452427-7e4477079cb9", 900), alt: "Kraft cardboard box" },
-    // TODO: replace with client's real image
-    shipper: { src: unsplash("1586528116311-ad8dd3c8310d", 900), alt: "Corrugated shipper boxes in a warehouse" },
+    confectionery: { src: confectionery, alt: "Colourful printed folding cartons for fruit jellies" },
+    display: { src: display, alt: "Open printed countertop display carton for chocolate and biscuits" },
+    biscuits: { src: biscuits, alt: "Three stacked retail cartons for filled biscuits" },
+    cookies: { src: cookies, alt: "Printed retail cartons for snacks and chocolate chip cookies" },
+    supplements: { src: supplements, alt: "Orange cartons for vitamin C sachets" },
+    babyCare: { src: babyCare, alt: "Printed carton for baby feeding accessories" },
+    personalCare: { src: personalCare, alt: "Printed cartons for toothpaste, cream and soap" },
+    stationery: { src: stationery, alt: "Retail cartons for pens and other stationery" },
+    ledBulbs: { src: ledBulbs, alt: "Three retail cartons for LED light bulbs" },
+    spices: { src: spices, alt: "Printed retail cartons for spice blends" },
   },
-
   machines: {
-    // Generic industrial stock photos. NOT the client's actual machines.
-    // TODO: replace with client's real image
-    printing: { src: unsplash("1581091226825-a6a2a5aee158", 900), alt: "Industrial production machinery (stock photo)" },
-    // TODO: replace with client's real image
-    printing2: { src: unsplash("1537462715879-360eeb61a0ad", 900), alt: "Close-up of industrial machine mechanics (stock photo)" },
-    // TODO: replace with client's real image
-    dieCutting: { src: unsplash("1611117775350-ac3950990985", 900), alt: "Row of production machines in a workshop (stock photo)" },
-    // TODO: replace with client's real image
-    finishing: { src: unsplash("1589792923962-537704632910", 900), alt: "Packaging finishing area with cartons (stock photo)" },
-    // TODO: replace with client's real image
-    lamination: { src: unsplash("1616401784845-180882ba9ba8", 900), alt: "Production warehouse with stacked materials (stock photo)" },
-    // TODO: replace with client's real image
-    cutting: { src: unsplash("1581092160562-40aa08e78837", 900), alt: "Technician working on paper layouts (stock photo)" },
-  },
-
-  team: {
-    // TODO: replace with client's real image
-    design: { src: unsplash("1541462608143-67571c6738dd", 900), alt: "Graphic design workspace with layouts and laptop" },
-    // TODO: replace with client's real image
-    sales: { src: unsplash("1600880292203-757bb62b4baf", 900), alt: "Business team celebrating a successful meeting" },
-    // TODO: replace with client's real image
-    multilingual: { src: unsplash("1522071820081-009f0129c71c", 900), alt: "Team members collaborating on laptops" },
-  },
-
-  misc: {
-    // TODO: replace with client's real image
-    designer: { src: unsplash("1609921212029-bb5a28e60960", 1000), alt: "Designer reviewing artwork on a large monitor" },
-    // TODO: replace with client's real image
-    meeting: { src: unsplash("1581091877018-dac6a371d50f", 1000), alt: "Two professionals discussing a project at a whiteboard" },
-    sustainability: { src: unsplash("1530587191325-3db32d826c18", 1000), alt: "Sustainable eco-friendly kraft packaging" },
+    fiveColourPress: { src: fiveColourPress, alt: "Heidelberg five-colour offset press" },
+    gtoPress: { src: gtoPress, alt: "Heidelberg GTO-52 offset press" },
+    twoColourPress: { src: twoColourPress, alt: "Heidelberg two-colour offset press" },
+    bobstCutter: { src: bobstCutter, alt: "Bobst 102 automatic die-cutter" },
+    cylinderCutter: { src: cylinderCutter, alt: "Heidelberg cylinder die-cutter", fit: "contain" },
+    handFeedCutter: { src: handFeedCutter, alt: "Green hand-feed die-cutter" },
+    pastingLine: { src: pastingLine, alt: "Full view of the first carton pasting machine" },
+    pastingFeed: { src: pastingFeed, alt: "Carton blanks feeding into the second pasting machine" },
+    pastingConveyor: { src: pastingConveyor, alt: "Conveyor and rollers on the third carton pasting machine" },
+    polarCutter: { src: polarCutter, alt: "Polar paper cutter with cutting table and controls" },
+    laminationMachine: { src: laminationMachine, alt: "Roll-fed lamination machine", fit: "contain" },
   },
 };
