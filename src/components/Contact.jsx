@@ -97,7 +97,7 @@ export default function Contact() {
         intro="Share your requirement and our team will get back to you with a quote."
       />
 
-      <div className="mt-14 grid gap-8 lg:grid-cols-5">
+      <div className="mt-14 grid gap-8 lg:grid-cols-5 lg:items-start 2xl:grid-rows-[auto_1fr]">
         {/* Form */}
         <div className="glass relative overflow-hidden rounded-3xl p-6 shadow-lift sm:p-10 lg:col-span-3">
           <AnimatePresence mode="wait">
@@ -166,7 +166,7 @@ export default function Contact() {
         </div>
 
         {/* Contact details */}
-        <div className="space-y-5 lg:col-span-2">
+        <div className="space-y-5 lg:col-span-2 2xl:col-start-4 2xl:row-span-2 2xl:row-start-1">
           <div className="overflow-hidden rounded-3xl bg-brand-gradient text-white shadow-glow">
             <SmartImage image={images.contact} className="aspect-[5/2] bg-ink-dark" imgClassName="object-right" />
             <div className="p-7">
@@ -194,17 +194,17 @@ export default function Contact() {
               </li>
             ))}
           </ul>
+        </div>
 
-          {/* TODO: replace with exact Google Maps embed once full address is confirmed */}
-          <div className="overflow-hidden rounded-2xl border border-brand-100 shadow-soft">
-            <iframe
-              title="Map: Site Area, Karachi"
-              src="https://www.google.com/maps?q=SITE+Area+Karachi&output=embed"
-              className="h-56 w-full"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
+        {/* TODO: replace with exact Google Maps embed once full address is confirmed */}
+        <div className="flex overflow-hidden rounded-2xl border border-brand-100 shadow-soft lg:col-span-2 lg:col-start-4 lg:row-start-2 2xl:col-span-3 2xl:col-start-1 2xl:self-stretch">
+          <iframe
+            title="Map: Site Area, Karachi"
+            src="https://www.google.com/maps?q=SITE+Area+Karachi&output=embed"
+            className="h-56 w-full 2xl:h-auto 2xl:min-h-56"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
         </div>
       </div>
     </Section>
